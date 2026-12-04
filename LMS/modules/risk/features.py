@@ -186,8 +186,8 @@ def build_features(db, student_ids=None) -> dict[int, dict]:
                 else 0.0
             )
 
-        for sid, n in (db.query(StudentCourse.student_id, func.count())
-        .join(StudentResultMarks,
+    for sid, n in (db.query(StudentCourse.student_id, func.count())
+            .join(StudentResultMarks,
               StudentResultMarks.student_course_id == StudentCourse.student_course_id).filter(
             StudentCourse.student_id.in_(ids),
             StudentCourse.is_deleted == False,
