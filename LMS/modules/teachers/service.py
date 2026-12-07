@@ -8,7 +8,10 @@ import logging
 from sqlalchemy import update
 from db.models.orm import StudentSubmission
 from db.session import SessionLocal
-
+import json
+from pydantic import ValidationError
+from core.exceptions import NotFoundError
+from modules.teachers.schemas import PaperForm
 
 
 
@@ -442,3 +445,50 @@ class TeacherService:
         except Exception as e:
             logging.exception(f"Error during sbmt complnt service: {str(e)}")
             raise   
+
+
+
+    @staticmethod
+    def assign_courses(teacher_id):
+        try:
+            courses_data=TeacherPaperRepository.get_assigned_courses(teacher_id)
+            if not courses_data:
+                raise NotFoundError("No data found")
+
+            return courses_data
+        except Exception as e:
+            logging.exception(f"during assgn crses service: {str(e)}")
+            raise
+
+
+
+    @staticmethod
+    def get_form_data(teacher_id:int,course_id:int):
+        if not TeacherPaperRepository.is_course_assigned(teacher_id,course_id):
+            raise PermissionError("Ye course aap ko assign nahi hai")
+        course=TeacherPaperRepository.get_course_info(course_id)
+        if not course:
+            raise NotFoundError("Course not found")
+        exams=TeacherPaperRepository.get_available_exams(teacher_id,course_id)
+        return course,exams
+
+    @staticmethod
+    def create_paper(teacher_id:int,course_id:int,exam_id:int,questions_json:str):
+        if not TeacherPaperRepository.is_course_assigned(teacher_id,course_id):
+            raise PermissionError("Ye course aap ko assign nahi hai")
+
+        try:
+            data=PaperForm(exam_id=exam_id,questions=json.loads(questions_json))
+        except json.JSONDecodeError:
+            raise ValueError("Paper ka data sahi nahi hai")
+        except ValidationError as e:
+            msg=e.errors()[0].get("msg","Invalid data")
+            raise ValueError(msg.replace("Value error, ",""))
+
+        allowed={e["exam_id"] for e in TeacherPaperRepository.get_available_exams(teacher_id,course_id)}
+        if data.exam_id not in allowed:
+            raise ValueError("Ye exam select nahi ho sakta (ghalat exam ya paper pehle bana hua hai)")
+
+        questions=[q.model_dump() for q in data.questions]
+        total=round(sum(q["marks"] for q in questions),2)
+        return TeacherPaperRepository.create_paper(teacher_id,course_id,data.exam_id,questions,total)

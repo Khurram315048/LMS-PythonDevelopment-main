@@ -25,8 +25,8 @@
                 <i class="fa-solid fa-circle-user" style="font-size: 1.3rem;"></i>
                 <span>Profile</span>
             </a>
-           <form id="logout-form" action="/logout?role=admin" method="POST" hidden>
-                <input type="hidden" name="csrf_token" value="{{ csrf_token(request) }}">
+           <form id="logout-form" action="/logout?role={{role}}" method="POST" hidden>
+                <input type="hidden" name="csrf_token" value="{{csrf_token(request)}}">
             </form>
             <a href="#" class="logout-btn"
             onclick="document.getElementById('logout-form').submit(); return false;">
@@ -86,8 +86,8 @@
                 <li><a href="/complaints"><i class="fa-solid fa-comment-dots"></i> <span>Complaints</span></a></li>
                 <li><a href="/admin_notifications"><i class="fa-solid fa-bell"></i> <span>Notifications</span></a></li>
                 <li>
-                    <form id="logout-form" action="/logout?role=admin" method="POST" hidden>
-                        <input type="hidden" name="csrf_token" value="{{ csrf_token(request) }}">
+                    <form id="logout-form" action="/logout?role={{role}}" method="POST" hidden>
+                        <input type="hidden" name="csrf_token" value="{{csrf_token(request)}}">
                     </form>
                     <a href="#" class="logout-btn"
                     onclick="document.getElementById('logout-form').submit(); return false;">

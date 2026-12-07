@@ -9,8 +9,9 @@ from db.models.orm import (
     User, Student, Program, Course, StudentCourse, TeacherCourse, Teacher,
     CourseSchedule, Section, StudentSection, ComplaintSuggestion,
     StudentSubmission, Attendance, StudentResult, StudentResultMarks,
-    Notification, FypGroup, FypMessage, CourseAttendanceLog
+    Notification, FypGroup, FypMessage, CourseAttendanceLog,Exam,ExamPaper
 )
+from sqlalchemy.exc import IntegrityError
 
 
 
@@ -96,27 +97,61 @@ class TeacherModel:
             session.close()
 
 
+    # @staticmethod
+    # def get_full_schedule(teacher_id:int):
+    #     session=SessionLocal()
+    #     try:
+    #         stmt=(select(TeacherCourse.teacher_course_id,
+    #                      Program.program_coordinator.label('coordinator_name'),
+    #                      Program.program_name.label('class_name'),
+    #                      Course.course_id,Course.course_name,
+    #                      Section.semester,Section.section_id,
+    #                      Section.section_name.label('section'),
+    #                      CourseSchedule.day_of_week,
+    #                      CourseSchedule.start_time.label('start'),
+    #                      CourseSchedule.end_time.label('end'))
+    #               .select_from(TeacherCourse)
+    #               .join(Course,TeacherCourse.course_id==Course.course_id)
+    #               .join(Program,Course.program_id==Program.program_id)
+    #               .join(Section,Course.course_id==Section.course_id)
+    #               .join(CourseSchedule,Section.section_id==CourseSchedule.section_id)
+    #               .where(TeacherCourse.teacher_id==teacher_id)
+    #               .where(Section.section_id == section_id,
+    #                 TeacherCourse.teacher_id == teacher_id,
+    #                 TeacherCourse.section_id == Section.section_id,
+    #                 TeacherCourse.is_deleted.is_(False))
+    #               .order_by(func.field(CourseSchedule.day_of_week,'Monday','Tuesday','Wednesday','Thursday','Friday'),
+    #                         CourseSchedule.start_time))
+    #         result=_rows(session.execute(stmt).all())
+    #         return result
+    #     except Exception as e:
+    #         logging.exception(f"Error during full schdl(models): {str(e)}")
+    #     finally:
+    #         session.close()
+
     @staticmethod
     def get_full_schedule(teacher_id:int):
         session=SessionLocal()
         try:
             stmt=(select(TeacherCourse.teacher_course_id,
-                         Program.program_coordinator.label('coordinator_name'),
-                         Program.program_name.label('class_name'),
-                         Course.course_id,Course.course_name,
-                         Section.semester,Section.section_id,
-                         Section.section_name.label('section'),
-                         CourseSchedule.day_of_week,
-                         CourseSchedule.start_time.label('start'),
-                         CourseSchedule.end_time.label('end'))
-                  .select_from(TeacherCourse)
-                  .join(Course,TeacherCourse.course_id==Course.course_id)
-                  .join(Program,Course.program_id==Program.program_id)
-                  .join(Section,Course.course_id==Section.course_id)
-                  .join(CourseSchedule,Section.section_id==CourseSchedule.section_id)
-                  .where(TeacherCourse.teacher_id==teacher_id)
-                  .order_by(func.field(CourseSchedule.day_of_week,'Monday','Tuesday','Wednesday','Thursday','Friday'),
-                            CourseSchedule.start_time))
+             Program.program_coordinator.label('coordinator_name'),
+             Program.program_name.label('class_name'),
+             Course.course_id,Course.course_name,
+             Section.semester,Section.section_id,
+             Section.section_name.label('section'),
+             CourseSchedule.day_of_week,
+             CourseSchedule.start_time.label('start'),
+             CourseSchedule.end_time.label('end'))
+      .select_from(TeacherCourse)
+      .join(Course,TeacherCourse.course_id==Course.course_id)
+      .join(Program,Course.program_id==Program.program_id)
+      .join(Section,and_(Section.section_id==TeacherCourse.section_id,
+                         Section.course_id==Course.course_id))
+      .join(CourseSchedule,Section.section_id==CourseSchedule.section_id)
+      .where(TeacherCourse.teacher_id==teacher_id,
+             TeacherCourse.is_deleted.is_(False))
+      .order_by(func.field(CourseSchedule.day_of_week,'Monday','Tuesday','Wednesday','Thursday','Friday'),
+                CourseSchedule.start_time))
             result=_rows(session.execute(stmt).all())
             return result
         except Exception as e:
@@ -436,22 +471,42 @@ class TeacherModel:
 
 
 
+
     @staticmethod
     def is_section_owned_by_teacher(section_id:int,teacher_id:int)->bool:
         session=SessionLocal()
         try:
             stmt=(select(TeacherCourse.teacher_course_id)
-                .select_from(TeacherCourse)
-                .join(Section,TeacherCourse.course_id==Section.course_id)
-                .where(Section.section_id==section_id,
-                TeacherCourse.teacher_id==teacher_id,
-                TeacherCourse.is_deleted.is_(False),))
+            .where(TeacherCourse.section_id==section_id,
+             TeacherCourse.teacher_id==teacher_id,
+             TeacherCourse.is_deleted.is_(False)))
             return session.execute(stmt).first() is not None
         except Exception as e:
             logging.exception(f"Error during is sct owned(models): {str(e)}")
             raise
         finally:
             session.close()
+
+    # @staticmethod
+    # def is_section_owned_by_teacher(section_id:int,teacher_id:int)->bool:
+    #     session=SessionLocal()
+    #     try:
+    #         stmt=(select(TeacherCourse.teacher_course_id)
+    #             .select_from(TeacherCourse)
+    #             .join(Section,TeacherCourse.course_id==Section.course_id)
+    #             .where(Section.section_id==section_id,
+    #             TeacherCourse.teacher_id==teacher_id,
+    #             TeacherCourse.is_deleted.is_(False),))
+    #             .where(Section.section_id == section_id,
+    #             TeacherCourse.teacher_id == teacher_id,
+    #             TeacherCourse.section_id == Section.section_id,
+    #             TeacherCourse.is_deleted.is_(False))
+    #         return session.execute(stmt).first() is not None
+    #     except Exception as e:
+    #         logging.exception(f"Error during is sct owned(models): {str(e)}")
+    #         raise
+    #     finally:
+    #         session.close()
 
 
 
@@ -564,7 +619,6 @@ class TeacherModel:
 
     @staticmethod
     def _apply_student_result(session,sid:int,section_id:int,course_id:int,semester:int,data:dict):
-        # NOTE: yahan commit/rollback/close nahi hota, wo bahar wala function karega
         sc_record=_row(session.execute(
             select(StudentCourse.student_course_id)
             .where(
@@ -615,9 +669,7 @@ class TeacherModel:
             subject_gpa=data["gpa"],
         )
         session.execute(stmt)
-
-        # Semester GPA: credit-hour weighted average. Credit hours missing/zero ho
-        # to subject GPAs ka simple average.
+        
         aggregate=_row(session.execute(select(func.coalesce(
                     func.sum(
                         StudentResultMarks.subject_gpa
@@ -662,7 +714,6 @@ class TeacherModel:
 
     @staticmethod
     def process_student_result(sid:int,section_id:int,course_id:int,semester:int,data:dict):
-        # Ek student ka result (alag commit ke saath)
         session=SessionLocal()
         try:
             TeacherModel._apply_student_result(session,sid,section_id,course_id,semester,data)
@@ -677,8 +728,6 @@ class TeacherModel:
 
     @staticmethod
     def process_bulk_results(section_id:int,course_id:int,semester:int,prepared:list):
-        # Saare students ka result ek hi session/transaction mein:
-        # ya sab save honge, ya koi nahi
         session=SessionLocal()
         try:
             for sid,data in prepared:
@@ -728,3 +777,119 @@ class Notifications:
 
 
 
+
+class TeacherPaperRepository:
+
+    @staticmethod
+    def is_course_assigned(teacher_id:int,course_id:int)->bool:
+        session=SessionLocal()
+        try:
+            stmt=(select(TeacherCourse.teacher_course_id)
+              .where(TeacherCourse.teacher_id==teacher_id,
+                     TeacherCourse.course_id==course_id,
+                     TeacherCourse.is_deleted.is_(False)))
+            return session.execute(stmt).first() is not None
+        finally:
+            session.close()
+
+    @staticmethod
+    def get_course_info(course_id:int):
+        session=SessionLocal()
+        try:
+            stmt=select(Course.course_id,Course.course_name,Course.program_id).where(Course.course_id==course_id)
+            return _row(session.execute(stmt).first())
+        finally:
+            session.close()
+
+    @staticmethod
+    def get_exams_for_course(course_id:int):
+        session=SessionLocal()
+        try:
+            stmt=(select(Exam.exam_id,Exam.exam_category,Exam.exam_semester,Exam.exam_date)
+                  .join(Course,Course.program_id==Exam.program_id)
+                  .where(Course.course_id==course_id,Exam.is_deleted==0)
+                  .order_by(Exam.exam_date))
+            return _rows(session.execute(stmt).all())
+        finally:
+            session.close()        
+
+
+    @staticmethod
+    def get_assigned_courses(teacher_id:int):
+        session=SessionLocal()
+        try:
+            stmt=(select(Course.course_id,Course.course_name,
+                     Program.program_name.label('class_name'),
+                     func.min(Section.semester).label('semester'),
+                     literal_column("GROUP_CONCAT(DISTINCT sections.section_name ORDER BY sections.section_name SEPARATOR ', ')").label('sections'),
+                     func.count(distinct(StudentSection.student_id)).label('total_enroll'))
+              .select_from(TeacherCourse)
+              .join(Course,Course.course_id==TeacherCourse.course_id)
+              .join(Program,Program.program_id==Course.program_id)
+              .join(Section,and_(Section.section_id==TeacherCourse.section_id,
+                                 Section.course_id==Course.course_id))
+              .outerjoin(StudentSection,and_(StudentSection.section_id==Section.section_id,
+                                             StudentSection.is_deleted.is_(False)))
+              .where(TeacherCourse.teacher_id==teacher_id,
+                     TeacherCourse.is_deleted.is_(False),
+                     Course.is_deleted.is_(False),
+                     Section.is_deleted.is_(False))
+              .group_by(Course.course_id,Course.course_name,Program.program_name)
+              .order_by(Course.course_name))
+            return _rows(session.execute(stmt).all())
+        except Exception as e:
+            logging.exception(f"Error during assigned courses(models): {str(e)}")
+            raise
+        finally:
+            session.close()
+
+
+
+    @staticmethod
+    def get_available_exams(teacher_id:int,course_id:int):
+        """Course ke program ke wo exams, jo teacher ke assigned semester ke hon
+        aur jin ka paper is teacher ne is course ka abhi tak nahi banaya."""
+        session=SessionLocal()
+        try:
+            teacher_semesters=(select(Section.semester)
+                .select_from(TeacherCourse)
+                .join(Section,Section.section_id==TeacherCourse.section_id)
+                .where(TeacherCourse.teacher_id==teacher_id,
+                       TeacherCourse.course_id==course_id,
+                       TeacherCourse.is_deleted.is_(False)))
+            already_made=(select(ExamPaper.exam_id)
+                .where(ExamPaper.teacher_id==teacher_id,
+                       ExamPaper.course_id==course_id))
+            stmt=(select(Exam.exam_id,Exam.exam_category,Exam.exam_semester,Exam.exam_date)
+                  .join(Course,Course.program_id==Exam.program_id)
+                  .where(Course.course_id==course_id,
+                         Exam.is_deleted==0,
+                         Exam.exam_semester.in_(teacher_semesters),
+                         Exam.exam_id.not_in(already_made))
+                  .order_by(Exam.exam_date))
+            return _rows(session.execute(stmt).all())
+        except Exception as e:
+            logging.exception(f"Error during available exams(models): {str(e)}")
+            raise
+        finally:
+            session.close()
+
+    @staticmethod
+    def create_paper(teacher_id:int,course_id:int,exam_id:int,questions:list,total_marks:float):
+        session=SessionLocal()
+        try:
+            paper=ExamPaper(teacher_id=teacher_id,course_id=course_id,exam_id=exam_id,
+                            total_questions=len(questions),total_marks=total_marks,
+                            questions_json=questions)
+            session.add(paper)
+            session.commit()
+            return paper.paper_id
+        except IntegrityError:
+            session.rollback()
+            raise ValueError("Is exam ka paper aap pehle hi bana chuke hain")
+        except Exception as e:
+            session.rollback()
+            logging.exception(f"Error during create paper(models): {str(e)}")
+            raise
+        finally:
+            session.close()        

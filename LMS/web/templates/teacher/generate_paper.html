@@ -1,0 +1,52 @@
+{% extends "layouts/teacher_base.html" %}
+
+{% block title %}Generate Paper{% endblock %}
+
+{% block content %}
+<h2 class="headings">Assign Courses</h2>
+
+<div class="container">
+    {% if flash_success %}
+    <div class="alert alert-success" style="padding: 10px; background-color: #d4edda; color: #155724; border-radius: 4px; margin-bottom: 15px;">
+        {{ flash_success }}
+    </div>
+    {% endif %}
+    {% if flash_error %}
+    <div class="alert alert-danger" style="padding: 10px; background-color: #f8d7da; color: #721c24; border-radius: 4px; margin-bottom: 15px;">
+        {{ flash_error }}
+    </div>
+    {% endif %}
+    <h2>Assign Courses</h2>
+    <table class="today-time-tbl">
+    <thead>
+        <tr>
+            <th>Course ID</th>
+            <th>Course Name</th>
+            <th>Semester</th>
+            <th>Section</th>
+            <th>Total Enroll</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+    {% for row in assign_courses %}
+    <tr>
+        <td>{{row.course_id}}</td>
+        <td>{{row.course_name}}</td>
+        <td>{{row.semester}}</td>
+        <td>{{row.sections}}</td>
+        <td>{{row.total_enroll}}</td>
+        <td>
+            <a href="/made_paper/{{row.course_id}}" 
+            class="btn-open" style="background-color: #10367D; color: white; display: block; text-align: center; text-decoration: none; padding: 10px; border-radius: 5px;">
+             Generate Paper
+            </a>
+        </td>
+    </tr>
+    {% endfor %}
+</tbody>
+</table>
+</div>
+
+
+{% endblock %}

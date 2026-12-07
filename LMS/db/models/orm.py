@@ -1,8 +1,9 @@
 from sqlalchemy import (
     Column,Integer,SmallInteger,String,Text,Boolean,Date,Time,DateTime,
     TIMESTAMP,Numeric,Enum,ForeignKey,UniqueConstraint,CheckConstraint,
-    Index,text,func,JSON
+    Index,text,func,JSON,Float
 )
+from datetime import datetime
 from sqlalchemy.dialects.mysql import YEAR, TINYINT
 from sqlalchemy.orm import declarative_base,relationship
 
@@ -123,6 +124,7 @@ class Course(Base):
     notifications = relationship("Notification", back_populates="related_course", passive_deletes=True)
     improvements = relationship("StudentImprovement", back_populates="course")
     fail_subjects = relationship("StudentFailSubject", back_populates="course")
+    exam_papers = relationship("ExamPaper", back_populates="course")
     summer_registrations = relationship("SummerRegistration", back_populates="course", passive_deletes=True)
 
 
@@ -139,6 +141,7 @@ class Section(Base):
     quizzes_enabled = Column(Boolean, default=True, server_default=text("1"))
     is_deleted = Column(Boolean, nullable=False, default=False, server_default=text("0"))
 
+    teacher_courses=relationship("TeacherCourse",back_populates="section")
     course = relationship("Course", back_populates="sections")
     program = relationship("Program", back_populates="sections")
     schedules = relationship("CourseSchedule", back_populates="section")
@@ -347,6 +350,7 @@ class Teacher(Base):
     fyp_groups = relationship("FypGroup", back_populates="teacher")
     attendance_logs = relationship("CourseAttendanceLog", back_populates="teacher")
     salaries = relationship("TeacherSalary", back_populates="teacher")
+    exam_papers = relationship("ExamPaper", back_populates="teacher")
 
 
 class TeacherCourse(Base):
@@ -356,10 +360,12 @@ class TeacherCourse(Base):
     teacher_course_id = Column(Integer, primary_key=True, autoincrement=True)
     teacher_id = Column(Integer, ForeignKey("teachers.teacher_id"), nullable=False, index=True)
     course_id = Column(Integer, ForeignKey("courses.course_id"), nullable=False, index=True)
+    section_id = Column(Integer, ForeignKey("sections.section_id"), index=True)
     is_deleted = Column(Boolean, nullable=False, default=False, server_default=text("0"))
 
     teacher = relationship("Teacher", back_populates="teacher_courses")
     course = relationship("Course", back_populates="teacher_courses")
+    section = relationship("Section", back_populates="teacher_courses") 
 
 
 class TeacherSalary(Base):
@@ -436,6 +442,7 @@ class Exam(Base):
     mode = Column(Enum("Online", "On Campus"), nullable=False)
     status = Column(Enum("Concluded", "Ongoing"), nullable=False,
                     default="Ongoing", server_default="Ongoing")
+    exam_papers = relationship("ExamPaper", back_populates="exam")
     is_deleted = Column(Integer, nullable=False, default=0, server_default=text("0"))  
 
     program = relationship("Program", back_populates="exams")
@@ -694,3 +701,28 @@ class RiskIntervention(Base):
     follow_up_date=Column(Date)
     created_at=Column(TIMESTAMP,nullable=False,server_default=func.current_timestamp())
     is_deleted=Column(Boolean,nullable=False,default=False,server_default=text("0"))    
+
+
+class ExamPaper(Base):
+    __tablename__="exam_papers"
+    __table_args__=(
+        UniqueConstraint("teacher_id","course_id","exam_id",name="uq_paper_teacher_course_exam"),
+        Index("idx_exam_papers_status","status"),
+        OPTS,
+    )
+
+    paper_id=Column(Integer,primary_key=True,autoincrement=True)
+    teacher_id=Column(Integer,ForeignKey("teachers.teacher_id"),nullable=False,index=True)
+    course_id=Column(Integer,ForeignKey("courses.course_id"),nullable=False,index=True)
+    exam_id=Column(Integer,ForeignKey("exams.exam_id"),nullable=False,index=True)
+    total_questions=Column(Integer,nullable=False)
+    total_marks=Column(Float,nullable=False)
+    questions_json=Column(JSON,nullable=False)
+    status=Column(Enum("Pending","Approved","Rejected"),nullable=False,default="Pending",server_default="Pending")
+    admin_remarks=Column(Text)
+    created_at=Column(TIMESTAMP,nullable=False,server_default=func.current_timestamp())
+    is_deleted=Column(Boolean,nullable=False,default=False,server_default=text("0"))
+
+    teacher=relationship("Teacher",back_populates="exam_papers")
+    course=relationship("Course",back_populates="exam_papers")
+    exam=relationship("Exam",back_populates="exam_papers")

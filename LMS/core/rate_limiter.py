@@ -21,6 +21,8 @@ _r=redis.Redis.from_url(REDIS_URL,decode_responses=True,socket_connect_timeout=1
 
 _mem: dict={}
 _lock = threading.Lock()
+_MEM_CLEANUP_INTERVAL = 60
+_mem_cleanup_at = 0.0
 
 
 class TooManyAttempts(Exception):
@@ -41,6 +43,7 @@ def client_ip(request: Request) -> str:
 def _mem_peek(key):
     now=time.time()
     with _lock:
+        _prune_mem(now)
         count, exp=_mem.get(key,(0,0))
         if exp <= now:
             _mem.pop(key,None)
@@ -51,12 +54,25 @@ def _mem_peek(key):
 def _mem_incr(key, window):
     now=time.time()
     with _lock:
+        _prune_mem(now)
         count, exp=_mem.get(key, (0, 0))
         if exp <= now:
             count, exp=0, now + window
         count += 1
         _mem[key]=(count, exp)
         return count,int(exp - now)
+
+
+def _prune_mem(now):
+    global _mem_cleanup_at
+    if now - _mem_cleanup_at < _MEM_CLEANUP_INTERVAL:
+        return
+
+    # Periodically sweep expired fallback counters to prevent stale-key growth.
+    expired_keys = [key for key, (_, exp) in _mem.items() if exp <= now]
+    for key in expired_keys:
+        _mem.pop(key, None)
+    _mem_cleanup_at = now
 
 
 def _incr(key:str,window:int):
@@ -136,12 +152,12 @@ def check_otp_send(email:str,ip:str):
     if cd_ttl:
         raise TooManyAttempts(cd_ttl)
 
-    count, ttl=_incr(f"otp_email:{email}",OTP_EMAIL_WINDOW)
-    if count > OTP_PER_EMAIL:
-        raise TooManyAttempts(ttl)
-
     count, ttl=_incr(f"otp_ip:{ip}",OTP_IP_WINDOW)
     if count > OTP_PER_IP:
+        raise TooManyAttempts(ttl)
+
+    count, ttl=_incr(f"otp_email:{email}",OTP_EMAIL_WINDOW)
+    if count > OTP_PER_EMAIL:
         raise TooManyAttempts(ttl)
 
     _incr(f"otp_cd:{email}",OTP_COOLDOWN)

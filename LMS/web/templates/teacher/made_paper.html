@@ -1,0 +1,43 @@
+{% extends "layouts/teacher_base.html" %}
+{% block title %}Make Paper{% endblock %}
+
+{% block content %}
+<link rel="stylesheet" href="{{ url_for('static',path='css/made_paper.css') }}">
+
+<h2 class="headings">Make Paper - {{ course_name }}</h2>
+<div class="pf">
+  {% if flash_success %}<div class="ok">{{ flash_success }}</div>{% endif %}
+  {% if flash_error %}<div class="err">{{ flash_error }}</div>{% endif %}
+
+  <form id="paperForm" method="post" action="/made_paper/{{course_id}}">
+    <input type="hidden" name="csrf_token" value="{{csrf_token(request)}}">
+    <input type="hidden" name="questions_json" id="questions_json">
+
+    <label>Exam</label>
+    <select name="exam_id" id="exam_id" required>
+      <option value="">--Select exam--</option>
+      {% for e in exams %}
+      <option value="{{ e.exam_id }}">{{ e.exam_category }} - Semester {{ e.exam_semester }} ({{ e.exam_date }})</option>
+      {% endfor %}
+    </select>
+
+    <div class="row">
+      <div>
+        <label>Total Questions</label>
+        <input type="number" id="total_q" min="1" max="20">
+      </div>
+      <div style="flex:0">
+        <button type="button" class="btn" id="btnCreate">Create Questions</button>
+      </div>
+    </div>
+
+    <div id="questions"></div>
+    <h4 id="grandBox" style="display:none">Total Marks: <span id="grand">0</span></h4>
+    <div id="errJs"></div>
+    <button type="submit" class="btn" id="btnSubmit" style="display:none;margin-top:15px">Submit Paper</button>
+  </form>
+</div>
+
+<script src="{{ url_for('static',path='js/made_paper.js') }}"></script>
+<script>initPaperForm();</script>
+{% endblock %}

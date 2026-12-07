@@ -1,14 +1,15 @@
 import pathlib
-from fastapi import APIRouter,Depends,Request,Form,status,Path
+from fastapi import APIRouter,Depends,Request,Form,status,Path,HTTPException
 from fastapi.responses import RedirectResponse,HTMLResponse
 from fastapi.templating import Jinja2Templates
 from datetime import datetime
 from pydantic import ValidationError as PydanticValidationError
 import logging
+import json
 from core.auth import get_current_teacher
 from core.exceptions import BusinessRuleError,ValidationError,NotFoundError
 from modules.teachers.service  import TeacherService
-from modules.teachers.repository import TeacherModel
+from modules.teachers.repository import TeacherModel,TeacherPaperRepository
 from modules.teachers.schemas import (TeacherLoginRequest,AttendanceForm,SendMessageForm,MarkSubmissionForm,ComplaintSuggestionForm,subType,subStatus,FypStatus)
 from core.csrf import verify_csrf,get_csrf_token
 from core.security import create_token,refresh_token
@@ -538,3 +539,61 @@ def teacher_add_note(request:Request,student_id:int=Form(...),action_type:str=Fo
     )
     request.session["flash_success" if ok else "flash_error"]=msg
     return RedirectResponse(url="/teacher_at_risk",status_code=status.HTTP_303_SEE_OTHER)    
+
+
+@router.get('/generate_paper')
+def generate_paper(request:Request,current_user:dict=Depends(get_current_teacher)):
+    teacher_id=current_user['teacher_id']
+    try:
+        assign_courses=TeacherService.assign_courses(teacher_id)
+    except NotFoundError:
+        request.session['flash_error']="No assigned courses found"
+        return RedirectResponse(url='/teacher_dashboard',status_code=status.HTTP_303_SEE_OTHER)
+    except Exception as e:
+        logging.exception(f"during gnrt paper(route): {str(e)}")
+        request.session['flash_error']="Try again later."
+        return RedirectResponse(url='/teacher_dashboard',status_code=status.HTTP_303_SEE_OTHER)
+
+    return templates.TemplateResponse(request=request,name="generate_paper.html",
+        context={"assign_courses":assign_courses,
+                 "flash_success":request.session.pop('flash_success',None),
+                 "flash_error":request.session.pop('flash_error',None)})
+
+
+
+@router.get('/made_paper/{course_id}')
+def made_paper_page(request:Request,course_id:int,current_user:dict=Depends(get_current_teacher)):
+    teacher_id=current_user['teacher_id']   
+    try:
+        course, exams=TeacherService.get_form_data(teacher_id,course_id)
+        
+    except PermissionError:
+        raise HTTPException(status_code=403,detail="Course not  assigned")
+    except NotFoundError:
+        raise HTTPException(status_code=404,detail="Course not found")
+
+    return templates.TemplateResponse(request=request,name="made_paper.html",
+                                      context={"course_id":course_id,"course_name":course["course_name"],
+                                                "exams":exams,"flash_success":request.session.pop("flash_success",None),
+                                                    "flash_error":request.session.pop("flash_error",None),})
+
+
+@router.post('/made_paper/{course_id}')
+def made_paper_save(request:Request,course_id: int,current_user:dict=Depends(get_current_teacher),
+                    exam_id:int=Form(...),questions_json:str=Form(...)):
+    
+    teacher_id=current_user['teacher_id']
+    try:
+        TeacherService.create_paper(teacher_id,course_id,exam_id,questions_json)
+    except PermissionError:
+        raise HTTPException(status_code=403,detail="Course not assigned ")
+    except ValueError as e:
+        request.session['flash_error']=str(e)
+        return RedirectResponse(f'/made_paper/{course_id}',status_code=status.HTTP_303_SEE_OTHER)
+    except Exception:
+        logging.exception("Error during made paper(route)")
+        request.session['flash_error']="Paper not submitted. Try again later."
+        return RedirectResponse(f'/made_paper/{course_id}',status_code=status.HTTP_303_SEE_OTHER)
+
+    request.session['flash_success']="Paper submit successfully"
+    return RedirectResponse(f'/made_paper/{course_id}',status_code=status.HTTP_303_SEE_OTHER)

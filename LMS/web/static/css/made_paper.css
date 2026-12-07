@@ -1,0 +1,11 @@
+.pf{max-width:900px;margin:20px auto;background:#fff;border-radius:12px;padding:25px;box-shadow:0 2px 10px #0002}
+.pf label{font-weight:600;display:block;margin:10px 0 4px}
+.pf input[type=text],.pf input[type=number],.pf select{width:100%;padding:8px;border:1px solid #ccc;border-radius:6px;box-sizing:border-box}
+.q-card{border:1px solid #d6dbe8;border-radius:10px;padding:15px;margin-top:15px;background:#f7f9ff}
+.row{display:flex;gap:10px;align-items:end}.row>div{flex:1}
+.part{display:flex;gap:10px;align-items:center;margin-top:8px}
+.part b{width:24px}
+.btn{background:#10367D;color:#fff;border:0;padding:10px 24px;border-radius:6px;cursor:pointer}
+.ok{color:#155724;background:#d4edda;padding:10px;border-radius:6px}
+.err{color:#721c24;background:#f8d7da;padding:10px;border-radius:6px}
+#errJs{color:#c0392b;font-weight:600;margin-top:10px}

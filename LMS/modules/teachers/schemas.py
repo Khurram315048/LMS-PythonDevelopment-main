@@ -1,7 +1,7 @@
 from pydantic import BaseModel, Field,model_validator,EmailStr,ConfigDict
 from typing import Optional,List,Dict,List,Any,Literal
 from datetime import datetime,date
-
+import re
 
 subType=Literal['assignment','quiz']
 subStatus=Literal['Best','Average','Worst']
@@ -108,4 +108,41 @@ class ComplaintSuggestionForm(BaseModel):
     model_config=ConfigDict(str_strip_whitespace=True)
     title:str=Field(...,min_length=3,max_length=100)
     description:str=Field(...,min_length=5)
-                        
+
+
+
+class PartIn(BaseModel):
+    model_config = ConfigDict(str_strip_whitespace=True)
+    part: str = Field(..., pattern=r"^[a-f]$")
+    text: str = Field(..., min_length=1, max_length=1000)
+    marks: float = Field(..., gt=0, le=100)
+
+
+class QuestionIn(BaseModel):
+    model_config = ConfigDict(str_strip_whitespace=True)
+    q_no: int = Field(..., gt=0)
+    text: str = Field(..., min_length=1, max_length=2000)
+    clo: str = Field(..., pattern=r"^CLO-[1-9]$")
+    marks: float = Field(..., gt=0, le=100)
+    parts: List[PartIn] = []
+
+    @model_validator(mode='after')
+    def check_parts(self):
+        if self.parts:
+            letters = [p.part for p in self.parts]
+            if letters != list("abcdef"[:len(letters)]):
+                raise ValueError(f"Q{self.q_no}: parts a, b, c... ki tarteeb mein hone chahiye")
+            if abs(sum(p.marks for p in self.parts) - self.marks) > 0.001:
+                raise ValueError(f"Q{self.q_no}: parts ke marks question ke marks se match nahi karte")
+        return self
+
+
+class PaperForm(BaseModel):
+    exam_id:int=Field(..., gt=0)
+    questions: List[QuestionIn] = Field(..., min_length=1, max_length=20)
+
+    @model_validator(mode='after')
+    def check_numbers(self):
+        if [q.q_no for q in self.questions] != list(range(1, len(self.questions) + 1)):
+            raise ValueError("Question numbers 1 se continuous hone chahiye")
+        return self                        

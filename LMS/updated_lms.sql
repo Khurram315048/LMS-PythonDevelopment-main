@@ -71,7 +71,7 @@ CREATE TABLE `attendance` (
   CONSTRAINT `attendance_ibfk_1` FOREIGN KEY (`student_course_id`) REFERENCES `student_course` (`student_course_id`),
   CONSTRAINT `attendance_ibfk_2` FOREIGN KEY (`course_schedule_id`) REFERENCES `course_schedule` (`course_schedule_id`),
   CONSTRAINT `fk_attendance_student` FOREIGN KEY (`student_id`) REFERENCES `students` (`student_id`)
-) ENGINE=InnoDB AUTO_INCREMENT=62 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=64 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -80,7 +80,7 @@ CREATE TABLE `attendance` (
 
 LOCK TABLES `attendance` WRITE;
 /*!40000 ALTER TABLE `attendance` DISABLE KEYS */;
-INSERT INTO `attendance` VALUES (1,2,3,'2025-12-31','Absent',3,0),(2,3,4,'2025-12-31','Absent',4,0),(4,2,3,'2026-02-04','Present',3,0),(5,3,4,'2026-02-04','Present',4,0),(6,2,3,'2026-03-04','Present',3,0),(7,3,4,'2026-03-04','Present',4,0),(10,2,3,'2026-03-11','Present',3,0),(11,3,4,'2026-03-11','Present',4,0),(12,2,3,'2026-03-13','Present',3,0),(13,3,4,'2026-03-19','Present',4,0),(14,2,3,'2026-09-17','Present',3,0),(15,1,4,'2026-09-16','Absent',2,0),(16,3,4,'2026-09-16','Absent',4,0),(17,1,4,'2026-09-17','Present',2,0),(18,3,4,'2026-09-17','Present',4,0),(19,4,2,'2026-09-18','Present',5,0),(20,4,2,'2026-09-17','Present',5,0),(21,1,1,'2026-10-06','Absent',2,0),(22,1,1,'2026-10-05','Absent',2,0),(23,2,3,'2026-10-05','Absent',3,0),(24,2,3,'2026-10-08','Present',3,0),(25,4,2,'2026-10-08','Present',5,0),(26,2,3,'2026-10-16','Present',3,0),(27,2,3,'2026-10-19','Present',3,0),(28,2,3,'2026-10-23','Present',3,0),(29,2,3,'2026-11-06','Present',3,0),(30,1,1,'2026-11-09','Present',2,0),(31,2,3,'2026-11-09','Present',3,0),(32,1,1,'2026-11-16','Present',2,0),(33,2,3,'2026-11-16','Present',3,0),(34,10,9,'2026-10-05','Present',5,0),(35,10,9,'2026-10-12','Absent',5,0),(36,10,9,'2026-10-19','Absent',5,0),(37,10,9,'2026-10-26','Absent',5,0),(38,11,10,'2026-10-05','Present',7,0),(39,11,10,'2026-10-12','Absent',7,0),(40,11,10,'2026-10-19','Absent',7,0),(41,11,10,'2026-10-26','Absent',7,0),(42,12,5,'2026-10-05','Present',9,0),(43,12,5,'2026-10-12','Absent',9,0),(44,12,5,'2026-10-19','Absent',9,0),(45,12,5,'2026-10-26','Absent',9,0),(46,13,10,'2026-10-05','Present',10,0),(47,13,10,'2026-10-12','Absent',10,0),(48,13,10,'2026-10-19','Absent',10,0),(49,13,10,'2026-10-26','Absent',10,0),(50,14,1,'2026-10-05','Present',11,0),(51,14,1,'2026-10-12','Absent',11,0),(52,14,1,'2026-10-19','Absent',11,0),(53,14,1,'2026-10-26','Absent',11,0),(54,15,9,'2026-10-05','Present',12,0),(55,15,9,'2026-10-12','Present',12,0),(56,15,9,'2026-10-19','Present',12,0),(57,15,9,'2026-10-26','Present',12,0),(58,16,9,'2026-10-05','Present',13,0),(59,16,9,'2026-10-12','Present',13,0),(60,16,9,'2026-10-19','Present',13,0),(61,16,9,'2026-10-26','Present',13,0);
+INSERT INTO `attendance` VALUES (1,2,3,'2025-12-31','Absent',3,0),(2,3,4,'2025-12-31','Absent',4,0),(4,2,3,'2026-02-04','Present',3,0),(5,3,4,'2026-02-04','Present',4,0),(6,2,3,'2026-03-04','Present',3,0),(7,3,4,'2026-03-04','Present',4,0),(10,2,3,'2026-03-11','Present',3,0),(11,3,4,'2026-03-11','Present',4,0),(12,2,3,'2026-03-13','Present',3,0),(13,3,4,'2026-03-19','Present',4,0),(14,2,3,'2026-09-17','Present',3,0),(15,1,4,'2026-09-16','Absent',2,0),(16,3,4,'2026-09-16','Absent',4,0),(17,1,4,'2026-09-17','Present',2,0),(18,3,4,'2026-09-17','Present',4,0),(19,4,2,'2026-09-18','Present',5,0),(20,4,2,'2026-09-17','Present',5,0),(21,1,1,'2026-10-06','Absent',2,0),(22,1,1,'2026-10-05','Absent',2,0),(23,2,3,'2026-10-05','Absent',3,0),(24,2,3,'2026-10-08','Present',3,0),(25,4,2,'2026-10-08','Present',5,0),(26,2,3,'2026-10-16','Present',3,0),(27,2,3,'2026-10-19','Present',3,0),(28,2,3,'2026-10-23','Present',3,0),(29,2,3,'2026-11-06','Present',3,0),(30,1,1,'2026-11-09','Present',2,0),(31,2,3,'2026-11-09','Present',3,0),(32,1,1,'2026-11-16','Present',2,0),(33,2,3,'2026-11-16','Present',3,0),(34,10,9,'2026-10-05','Present',5,0),(35,10,9,'2026-10-12','Absent',5,0),(36,10,9,'2026-10-19','Absent',5,0),(37,10,9,'2026-10-26','Absent',5,0),(38,11,10,'2026-10-05','Present',7,0),(39,11,10,'2026-10-12','Absent',7,0),(40,11,10,'2026-10-19','Absent',7,0),(41,11,10,'2026-10-26','Absent',7,0),(42,12,5,'2026-10-05','Present',9,0),(43,12,5,'2026-10-12','Absent',9,0),(44,12,5,'2026-10-19','Absent',9,0),(45,12,5,'2026-10-26','Absent',9,0),(46,13,10,'2026-10-05','Present',10,0),(47,13,10,'2026-10-12','Absent',10,0),(48,13,10,'2026-10-19','Absent',10,0),(49,13,10,'2026-10-26','Absent',10,0),(50,14,1,'2026-10-05','Present',11,0),(51,14,1,'2026-10-12','Absent',11,0),(52,14,1,'2026-10-19','Absent',11,0),(53,14,1,'2026-10-26','Absent',11,0),(54,15,9,'2026-10-05','Present',12,0),(55,15,9,'2026-10-12','Present',12,0),(56,15,9,'2026-10-19','Present',12,0),(57,15,9,'2026-10-26','Present',12,0),(58,16,9,'2026-10-05','Present',13,0),(59,16,9,'2026-10-12','Present',13,0),(60,16,9,'2026-10-19','Present',13,0),(61,16,9,'2026-10-26','Present',13,0),(62,2,3,'2026-12-04','Present',3,0),(63,2,3,'2026-12-07','Present',3,0);
 /*!40000 ALTER TABLE `attendance` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -141,7 +141,7 @@ CREATE TABLE `course_attendance_log` (
   CONSTRAINT `cal_ibfk_1` FOREIGN KEY (`teacher_id`) REFERENCES `teachers` (`teacher_id`),
   CONSTRAINT `cal_ibfk_2` FOREIGN KEY (`course_id`) REFERENCES `courses` (`course_id`),
   CONSTRAINT `cal_ibfk_3` FOREIGN KEY (`course_schedule_id`) REFERENCES `course_schedule` (`course_schedule_id`)
-) ENGINE=InnoDB AUTO_INCREMENT=25 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=27 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -150,7 +150,7 @@ CREATE TABLE `course_attendance_log` (
 
 LOCK TABLES `course_attendance_log` WRITE;
 /*!40000 ALTER TABLE `course_attendance_log` DISABLE KEYS */;
-INSERT INTO `course_attendance_log` VALUES (3,1,1,3,'2026-03-11',91,41,50,'2026-03-11 07:37:21',0,5),(4,1,1,4,'2026-03-11',1,1,0,'2026-03-11 07:37:26',0,5),(5,1,1,3,'2026-03-13',1,1,0,'2026-03-13 06:38:50',0,5),(6,1,1,4,'2026-03-19',1,1,0,'2026-03-19 05:57:07',0,5),(7,5,6,4,'2026-03-26',15,10,5,'2026-03-25 13:34:10',0,5),(8,1,1,4,'2026-09-16',2,0,2,'2026-09-17 17:59:38',0,5),(9,1,1,4,'2026-09-17',2,0,2,'2026-09-17 18:04:13',0,5),(10,1,1,2,'2026-09-18',1,1,0,'2026-09-17 18:08:00',0,5),(11,1,1,2,'2026-09-17',1,1,0,'2026-09-17 18:28:14',0,5),(12,1,1,1,'2026-10-06',1,0,1,'2026-10-05 15:07:04',0,5),(13,1,1,1,'2026-10-05',1,1,0,'2026-10-05 15:07:50',0,5),(14,1,1,3,'2026-10-05',1,0,1,'2026-10-05 15:08:01',0,5),(15,1,1,3,'2026-10-08',1,1,0,'2026-10-08 11:15:12',0,5),(16,1,1,2,'2026-10-08',1,1,0,'2026-10-08 11:15:27',0,5),(17,1,1,3,'2026-10-16',1,1,0,'2026-10-16 06:33:43',0,5),(18,1,1,3,'2026-10-19',1,1,0,'2026-10-19 12:11:22',0,5),(19,1,1,3,'2026-10-23',1,1,0,'2026-10-23 06:18:07',0,5),(20,1,1,3,'2026-11-06',1,1,0,'2026-11-06 13:10:04',0,5),(21,1,1,1,'2026-11-09',1,1,0,'2026-11-09 06:08:05',0,5),(22,1,1,3,'2026-11-09',1,1,0,'2026-11-09 06:08:10',0,5),(23,1,1,1,'2026-11-16',1,1,0,'2026-11-16 07:56:34',0,5),(24,1,1,3,'2026-11-16',1,1,0,'2026-11-16 07:56:39',0,5);
+INSERT INTO `course_attendance_log` VALUES (3,1,1,3,'2026-03-11',91,41,50,'2026-03-11 07:37:21',0,5),(4,1,1,4,'2026-03-11',1,1,0,'2026-03-11 07:37:26',0,5),(5,1,1,3,'2026-03-13',1,1,0,'2026-03-13 06:38:50',0,5),(6,1,1,4,'2026-03-19',1,1,0,'2026-03-19 05:57:07',0,5),(7,5,6,4,'2026-03-26',15,10,5,'2026-03-25 13:34:10',0,5),(8,1,1,4,'2026-09-16',2,0,2,'2026-09-17 17:59:38',0,5),(9,1,1,4,'2026-09-17',2,0,2,'2026-09-17 18:04:13',0,5),(10,1,1,2,'2026-09-18',1,1,0,'2026-09-17 18:08:00',0,5),(11,1,1,2,'2026-09-17',1,1,0,'2026-09-17 18:28:14',0,5),(12,1,1,1,'2026-10-06',1,0,1,'2026-10-05 15:07:04',0,5),(13,1,1,1,'2026-10-05',1,1,0,'2026-10-05 15:07:50',0,5),(14,1,1,3,'2026-10-05',1,0,1,'2026-10-05 15:08:01',0,5),(15,1,1,3,'2026-10-08',1,1,0,'2026-10-08 11:15:12',0,5),(16,1,1,2,'2026-10-08',1,1,0,'2026-10-08 11:15:27',0,5),(17,1,1,3,'2026-10-16',1,1,0,'2026-10-16 06:33:43',0,5),(18,1,1,3,'2026-10-19',1,1,0,'2026-10-19 12:11:22',0,5),(19,1,1,3,'2026-10-23',1,1,0,'2026-10-23 06:18:07',0,5),(20,1,1,3,'2026-11-06',1,1,0,'2026-11-06 13:10:04',0,5),(21,1,1,1,'2026-11-09',1,1,0,'2026-11-09 06:08:05',0,5),(22,1,1,3,'2026-11-09',1,1,0,'2026-11-09 06:08:10',0,5),(23,1,1,1,'2026-11-16',1,1,0,'2026-11-16 07:56:34',0,5),(24,1,1,3,'2026-11-16',1,1,0,'2026-11-16 07:56:39',0,5),(25,1,1,3,'2026-12-04',1,1,0,'2026-12-04 07:38:54',0,5),(26,1,1,3,'2026-12-07',1,1,0,'2026-12-07 09:14:39',0,5);
 /*!40000 ALTER TABLE `course_attendance_log` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -219,6 +219,47 @@ LOCK TABLES `courses` WRITE;
 /*!40000 ALTER TABLE `courses` DISABLE KEYS */;
 INSERT INTO `courses` VALUES (1,'Introduction to Computing','Regular',1,3,17,1,1,0),(2,'Programming Fundamentals','Regular',1,4,19,1,1,0),(3,'IT Infrastructure','Regular',2,3,12,1,1,0),(4,'Network Administration','Regular',2,3,19,1,1,0),(5,'Introduction to AI','Regular',3,3,22,1,1,0),(6,'Machine Learning','Regular',3,4,20,1,1,0);
 /*!40000 ALTER TABLE `courses` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
+-- Table structure for table `exam_papers`
+--
+
+DROP TABLE IF EXISTS `exam_papers`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `exam_papers` (
+  `paper_id` int NOT NULL AUTO_INCREMENT,
+  `teacher_id` int NOT NULL,
+  `course_id` int NOT NULL,
+  `exam_id` int NOT NULL,
+  `total_questions` int NOT NULL,
+  `total_marks` float NOT NULL,
+  `questions_json` json NOT NULL,
+  `status` enum('Pending','Approved','Rejected') COLLATE utf8mb4_general_ci NOT NULL DEFAULT 'Pending',
+  `admin_remarks` text COLLATE utf8mb4_general_ci,
+  `created_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `is_deleted` tinyint(1) NOT NULL DEFAULT '0',
+  PRIMARY KEY (`paper_id`),
+  UNIQUE KEY `uq_paper_teacher_course_exam` (`teacher_id`,`course_id`,`exam_id`),
+  KEY `idx_exam_papers_status` (`status`),
+  KEY `idx_ep_teacher` (`teacher_id`),
+  KEY `idx_ep_course` (`course_id`),
+  KEY `idx_ep_exam` (`exam_id`),
+  CONSTRAINT `fk_ep_course` FOREIGN KEY (`course_id`) REFERENCES `courses` (`course_id`),
+  CONSTRAINT `fk_ep_exam` FOREIGN KEY (`exam_id`) REFERENCES `exams` (`exam_id`),
+  CONSTRAINT `fk_ep_teacher` FOREIGN KEY (`teacher_id`) REFERENCES `teachers` (`teacher_id`)
+) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `exam_papers`
+--
+
+LOCK TABLES `exam_papers` WRITE;
+/*!40000 ALTER TABLE `exam_papers` DISABLE KEYS */;
+INSERT INTO `exam_papers` VALUES (1,1,1,1,3,25,'[{\"clo\": \"CLO-2\", \"q_no\": 1, \"text\": \"What is computing?\", \"marks\": 8.0, \"parts\": []}, {\"clo\": \"CLO-1\", \"q_no\": 2, \"text\": \"What is programming?\", \"marks\": 9.0, \"parts\": [{\"part\": \"a\", \"text\": \"One line definition with example\", \"marks\": 3.0}, {\"part\": \"b\", \"text\": \"One scenerio based with example\", \"marks\": 3.0}, {\"part\": \"c\", \"text\": \"One coding example\", \"marks\": 3.0}]}, {\"clo\": \"CLO-1\", \"q_no\": 3, \"text\": \"Develop a complete Banking system in coding langugae python\", \"marks\": 8.0, \"parts\": []}]','Pending',NULL,'2026-12-07 13:00:42',0);
+/*!40000 ALTER TABLE `exam_papers` ENABLE KEYS */;
 UNLOCK TABLES;
 
 --
@@ -706,7 +747,6 @@ CREATE TABLE `student_improvement` (
 
 LOCK TABLES `student_improvement` WRITE;
 /*!40000 ALTER TABLE `student_improvement` DISABLE KEYS */;
-INSERT INTO `student_improvement` VALUES (2,3,4,'Pending','2026-03-05 07:57:05',0);
 /*!40000 ALTER TABLE `student_improvement` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -798,7 +838,7 @@ CREATE TABLE `student_risk_history` (
   `risk_score` decimal(4,3) NOT NULL,
   `risk_level` enum('Low','Medium','High') NOT NULL,
   PRIMARY KEY (`history_id`)
-) ENGINE=InnoDB AUTO_INCREMENT=20 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=40 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -807,7 +847,7 @@ CREATE TABLE `student_risk_history` (
 
 LOCK TABLES `student_risk_history` WRITE;
 /*!40000 ALTER TABLE `student_risk_history` DISABLE KEYS */;
-INSERT INTO `student_risk_history` VALUES (1,2,'2026-11-15',7,0.525,'Medium'),(2,3,'2026-11-15',6,0.000,'Low'),(3,4,'2026-11-15',6,0.038,'Low'),(4,7,'2026-11-15',1,0.000,'Low'),(5,9,'2026-11-15',7,0.000,'Low'),(6,10,'2026-11-15',1,0.000,'Low'),(7,11,'2026-11-15',1,0.000,'Low'),(8,12,'2026-11-15',7,0.000,'Low'),(9,13,'2026-11-15',4,0.000,'Low'),(10,2,'2026-11-16',7,0.378,'Medium'),(11,3,'2026-11-16',6,0.075,'Low'),(12,4,'2026-11-16',6,0.122,'Low'),(13,7,'2026-11-16',1,0.885,'High'),(14,9,'2026-11-16',7,0.761,'High'),(15,10,'2026-11-16',1,0.940,'High'),(16,11,'2026-11-16',1,0.836,'High'),(17,12,'2026-11-16',7,0.035,'Low'),(18,13,'2026-11-16',4,0.042,'Low'),(19,5,'2026-11-16',3,0.756,'High');
+INSERT INTO `student_risk_history` VALUES (1,2,'2026-11-15',7,0.525,'Medium'),(2,3,'2026-11-15',6,0.000,'Low'),(3,4,'2026-11-15',6,0.038,'Low'),(4,7,'2026-11-15',1,0.000,'Low'),(5,9,'2026-11-15',7,0.000,'Low'),(6,10,'2026-11-15',1,0.000,'Low'),(7,11,'2026-11-15',1,0.000,'Low'),(8,12,'2026-11-15',7,0.000,'Low'),(9,13,'2026-11-15',4,0.000,'Low'),(10,2,'2026-11-16',7,0.378,'Medium'),(11,3,'2026-11-16',6,0.075,'Low'),(12,4,'2026-11-16',6,0.122,'Low'),(13,7,'2026-11-16',1,0.885,'High'),(14,9,'2026-11-16',7,0.761,'High'),(15,10,'2026-11-16',1,0.940,'High'),(16,11,'2026-11-16',1,0.836,'High'),(17,12,'2026-11-16',7,0.035,'Low'),(18,13,'2026-11-16',4,0.042,'Low'),(19,5,'2026-11-16',3,0.756,'High'),(20,2,'2026-12-04',7,0.378,'Medium'),(21,3,'2026-12-04',6,0.075,'Low'),(22,4,'2026-12-04',6,0.122,'Low'),(23,5,'2026-12-04',3,0.756,'High'),(24,7,'2026-12-04',1,0.885,'High'),(25,9,'2026-12-04',7,0.761,'High'),(26,10,'2026-12-04',1,0.940,'High'),(27,11,'2026-12-04',1,0.836,'High'),(28,12,'2026-12-04',7,0.035,'Low'),(29,13,'2026-12-04',4,0.042,'Low'),(30,2,'2026-12-07',7,0.378,'Medium'),(31,3,'2026-12-07',6,0.075,'Low'),(32,4,'2026-12-07',6,0.122,'Low'),(33,5,'2026-12-07',3,0.756,'High'),(34,7,'2026-12-07',1,0.885,'High'),(35,9,'2026-12-07',7,0.761,'High'),(36,10,'2026-12-07',1,0.940,'High'),(37,11,'2026-12-07',1,0.836,'High'),(38,12,'2026-12-07',7,0.035,'Low'),(39,13,'2026-12-07',4,0.042,'Low');
 /*!40000 ALTER TABLE `student_risk_history` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -841,7 +881,7 @@ CREATE TABLE `student_risk_scores` (
 
 LOCK TABLES `student_risk_scores` WRITE;
 /*!40000 ALTER TABLE `student_risk_scores` DISABLE KEYS */;
-INSERT INTO `student_risk_scores` VALUES (1,2,7,0.378,'Medium','[\"Low attendance (50.0%)\", \"Weak assignments/quizzes (40.0%)\"]','hybrid-v1','2026-11-16 12:08:49',0),(2,3,6,0.075,'Low','[]','hybrid-v1','2026-11-16 12:08:49',0),(3,4,6,0.122,'Low','[]','hybrid-v1','2026-11-16 12:08:49',0),(4,7,1,0.885,'High','[\"Low attendance (25.0%)\", \"Low GPA last semester (1.1)\", \"1 failed subject(s)\", \"2 unpaid fee(s)\", \"Weak assignments/quizzes (20.0%)\"]','hybrid-v1','2026-11-16 12:08:49',0),(5,9,7,0.761,'High','[\"Low attendance (25.0%)\", \"Low GPA last semester (1.4)\", \"1 failed subject(s)\", \"1 unpaid fee(s)\", \"Weak assignments/quizzes (30.0%)\"]','hybrid-v1','2026-11-16 12:08:49',0),(6,10,1,0.940,'High','[\"Low attendance (25.0%)\", \"Low GPA last semester (0.9)\", \"1 failed subject(s)\", \"3 unpaid fee(s)\", \"Weak assignments/quizzes (5.0%)\"]','hybrid-v1','2026-11-16 12:08:49',0),(7,11,1,0.836,'High','[\"Low attendance (25.0%)\", \"Low GPA last semester (1.6)\", \"1 failed subject(s)\", \"2 unpaid fee(s)\", \"Weak assignments/quizzes (35.0%)\"]','hybrid-v1','2026-11-16 12:08:49',0),(8,12,7,0.035,'Low','[]','hybrid-v1','2026-11-16 12:08:49',0),(9,13,4,0.042,'Low','[]','hybrid-v1','2026-11-16 12:08:49',0),(10,5,3,0.756,'High','[\"Low attendance (57.1%)\", \"Low GPA last semester (1.2)\", \"1 failed subject(s)\", \"1 unpaid fee(s)\", \"Weak assignments/quizzes (20.0%)\"]','hybrid-v1','2026-11-16 12:08:49',0);
+INSERT INTO `student_risk_scores` VALUES (1,2,7,0.378,'Medium','[\"Low attendance (50.0%)\", \"Weak assignments/quizzes (40.0%)\"]','hybrid-v1','2026-12-07 09:18:01',0),(2,3,6,0.075,'Low','[]','hybrid-v1','2026-12-07 09:18:01',0),(3,4,6,0.122,'Low','[]','hybrid-v1','2026-12-07 09:18:01',0),(4,7,1,0.885,'High','[\"Low attendance (25.0%)\", \"Low GPA last semester (1.1)\", \"1 failed subject(s)\", \"2 unpaid fee(s)\", \"Weak assignments/quizzes (20.0%)\"]','hybrid-v1','2026-12-07 09:18:01',0),(5,9,7,0.761,'High','[\"Low attendance (25.0%)\", \"Low GPA last semester (1.4)\", \"1 failed subject(s)\", \"1 unpaid fee(s)\", \"Weak assignments/quizzes (30.0%)\"]','hybrid-v1','2026-12-07 09:18:01',0),(6,10,1,0.940,'High','[\"Low attendance (25.0%)\", \"Low GPA last semester (0.9)\", \"1 failed subject(s)\", \"3 unpaid fee(s)\", \"Weak assignments/quizzes (5.0%)\"]','hybrid-v1','2026-12-07 09:18:01',0),(7,11,1,0.836,'High','[\"Low attendance (25.0%)\", \"Low GPA last semester (1.6)\", \"1 failed subject(s)\", \"2 unpaid fee(s)\", \"Weak assignments/quizzes (35.0%)\"]','hybrid-v1','2026-12-07 09:18:01',0),(8,12,7,0.035,'Low','[]','hybrid-v1','2026-12-07 09:18:01',0),(9,13,4,0.042,'Low','[]','hybrid-v1','2026-12-07 09:18:01',0),(10,5,3,0.756,'High','[\"Low attendance (57.1%)\", \"Low GPA last semester (1.2)\", \"1 failed subject(s)\", \"1 unpaid fee(s)\", \"Weak assignments/quizzes (20.0%)\"]','hybrid-v1','2026-12-07 09:18:01',0);
 /*!40000 ALTER TABLE `student_risk_scores` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -1059,12 +1099,16 @@ CREATE TABLE `teacher_course` (
   `teacher_id` int NOT NULL,
   `course_id` int NOT NULL,
   `is_deleted` tinyint(1) NOT NULL DEFAULT '0',
+  `section_id` int DEFAULT NULL,
   PRIMARY KEY (`teacher_course_id`),
+  UNIQUE KEY `uq_teacher_course_section` (`teacher_id`,`course_id`,`section_id`),
   KEY `teacher_id` (`teacher_id`),
   KEY `course_id` (`course_id`),
+  KEY `idx_tc_section` (`section_id`),
+  CONSTRAINT `fk_tc_section` FOREIGN KEY (`section_id`) REFERENCES `sections` (`section_id`),
   CONSTRAINT `teacher_course_ibfk_1` FOREIGN KEY (`teacher_id`) REFERENCES `teachers` (`teacher_id`),
   CONSTRAINT `teacher_course_ibfk_2` FOREIGN KEY (`course_id`) REFERENCES `courses` (`course_id`)
-) ENGINE=InnoDB AUTO_INCREMENT=25 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=28 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -1073,7 +1117,7 @@ CREATE TABLE `teacher_course` (
 
 LOCK TABLES `teacher_course` WRITE;
 /*!40000 ALTER TABLE `teacher_course` DISABLE KEYS */;
-INSERT INTO `teacher_course` VALUES (1,1,1,0),(2,1,2,0),(3,3,5,0),(4,3,6,0),(8,4,1,0),(9,4,2,1),(10,4,6,0),(11,4,4,0),(12,1,4,0),(15,5,2,0),(16,5,3,0),(17,5,5,0),(18,5,6,0),(19,5,1,0),(20,7,2,0),(21,7,6,0),(22,2,3,0),(23,8,1,0),(24,8,3,0);
+INSERT INTO `teacher_course` VALUES (1,1,1,0,1),(2,1,2,0,5),(3,3,5,0,8),(4,3,6,0,9),(8,4,1,0,4),(9,4,2,1,5),(10,4,6,0,9),(11,4,4,0,7),(12,1,4,0,7),(15,5,2,0,5),(16,5,3,0,6),(17,5,5,0,8),(18,5,6,0,9),(19,5,1,0,2),(20,7,2,0,5),(21,7,6,0,9),(22,2,3,0,6),(23,8,1,0,3),(24,8,3,0,6),(25,1,1,0,2),(26,1,1,0,3),(27,1,1,0,4);
 /*!40000 ALTER TABLE `teacher_course` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -2054,4 +2098,4 @@ DELIMITER ;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2026-11-16 17:09:16
+-- Dump completed on 2026-12-07 18:02:05
