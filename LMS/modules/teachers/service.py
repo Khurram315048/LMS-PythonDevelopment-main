@@ -472,23 +472,37 @@ class TeacherService:
         exams=TeacherPaperRepository.get_available_exams(teacher_id,course_id)
         return course,exams
 
+    
+
     @staticmethod
     def create_paper(teacher_id:int,course_id:int,exam_id:int,questions_json:str):
         if not TeacherPaperRepository.is_course_assigned(teacher_id,course_id):
-            raise PermissionError("Ye course aap ko assign nahi hai")
+            raise PermissionError("This course is not assign to you")
 
         try:
             data=PaperForm(exam_id=exam_id,questions=json.loads(questions_json))
         except json.JSONDecodeError:
-            raise ValueError("Paper ka data sahi nahi hai")
+            raise ValueError("Invalid Data")
         except ValidationError as e:
             msg=e.errors()[0].get("msg","Invalid data")
             raise ValueError(msg.replace("Value error, ",""))
 
         allowed={e["exam_id"] for e in TeacherPaperRepository.get_available_exams(teacher_id,course_id)}
         if data.exam_id not in allowed:
-            raise ValueError("Ye exam select nahi ho sakta (ghalat exam ya paper pehle bana hua hai)")
+            raise ValueError("Paper already generated")
 
         questions=[q.model_dump() for q in data.questions]
         total=round(sum(q["marks"] for q in questions),2)
         return TeacherPaperRepository.create_paper(teacher_id,course_id,data.exam_id,questions,total)
+
+
+    @staticmethod
+    def get_created_papers(teacher_id:int,course_id:int):
+        if course_id and not TeacherPaperRepository.is_course_assigned(teacher_id,course_id):
+                    raise PermissionError("This course is not assign to you")
+        try:
+            generated_paper=TeacherPaperRepository.get_teacher_papers(teacher_id,course_id)
+            return generated_paper
+        except Exception as e:
+            logging.exception(f"during gt crtd pap(service): {str(e)}")
+            raise

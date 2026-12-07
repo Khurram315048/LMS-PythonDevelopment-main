@@ -847,8 +847,6 @@ class TeacherPaperRepository:
 
     @staticmethod
     def get_available_exams(teacher_id:int,course_id:int):
-        """Course ke program ke wo exams, jo teacher ke assigned semester ke hon
-        aur jin ka paper is teacher ne is course ka abhi tak nahi banaya."""
         session=SessionLocal()
         try:
             teacher_semesters=(select(Section.semester)
@@ -886,10 +884,33 @@ class TeacherPaperRepository:
             return paper.paper_id
         except IntegrityError:
             session.rollback()
-            raise ValueError("Is exam ka paper aap pehle hi bana chuke hain")
+            raise ValueError("Paper already generated")
         except Exception as e:
             session.rollback()
             logging.exception(f"Error during create paper(models): {str(e)}")
             raise
         finally:
-            session.close()        
+            session.close()    
+
+    @staticmethod
+    def get_teacher_papers(teacher_id:int,course_id:int):
+        session=SessionLocal()
+        try:
+            conditions=[ExamPaper.teacher_id==teacher_id]
+            if course_id:
+                conditions.append(ExamPaper.course_id==course_id)
+
+            stmt=(select(ExamPaper.paper_id,ExamPaper.course_id,Course.course_name,
+                    ExamPaper.total_questions,ExamPaper.total_marks,
+                    ExamPaper.admin_remarks,ExamPaper.status,
+                    ExamPaper.created_at)
+                .select_from(ExamPaper)
+                .join(Course,Course.course_id==ExamPaper.course_id)
+                .where(*conditions).where(ExamPaper.is_deleted==0)
+                .order_by(ExamPaper.created_at.desc()))
+            return _rows(session.execute(stmt).all())
+        except Exception as e:
+            logging.exception(f"err during gt tchr pr(model): {str(e)}")
+            raise
+        finally:
+            session.close()          

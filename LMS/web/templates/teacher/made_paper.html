@@ -6,38 +6,89 @@
 
 <h2 class="headings">Make Paper - {{ course_name }}</h2>
 <div class="pf">
-  {% if flash_success %}<div class="ok">{{ flash_success }}</div>{% endif %}
-  {% if flash_error %}<div class="err">{{ flash_error }}</div>{% endif %}
-
-  <form id="paperForm" method="post" action="/made_paper/{{course_id}}">
-    <input type="hidden" name="csrf_token" value="{{csrf_token(request)}}">
-    <input type="hidden" name="questions_json" id="questions_json">
-
-    <label>Exam</label>
-    <select name="exam_id" id="exam_id" required>
-      <option value="">--Select exam--</option>
-      {% for e in exams %}
-      <option value="{{ e.exam_id }}">{{ e.exam_category }} - Semester {{ e.exam_semester }} ({{ e.exam_date }})</option>
-      {% endfor %}
-    </select>
-
-    <div class="row">
-      <div>
-        <label>Total Questions</label>
-        <input type="number" id="total_q" min="1" max="20">
-      </div>
-      <div style="flex:0">
-        <button type="button" class="btn" id="btnCreate">Create Questions</button>
-      </div>
+<div class="container">
+    {% if flash_success %}
+    <div class="alert alert-success" style="padding: 10px; background-color: #d4edda; color: #155724; border-radius: 4px; margin-bottom: 15px;">
+        {{ flash_success }}
     </div>
+    {% endif %}
+    {% if flash_error %}
+    <div class="alert alert-danger" style="padding: 10px; background-color: #f8d7da; color: #721c24; border-radius: 4px; margin-bottom: 15px;">
+        {{ flash_error }}
+    </div>
+    {% endif %}
 
-    <div id="questions"></div>
-    <h4 id="grandBox" style="display:none">Total Marks: <span id="grand">0</span></h4>
-    <div id="errJs"></div>
-    <button type="submit" class="btn" id="btnSubmit" style="display:none;margin-top:15px">Submit Paper</button>
-  </form>
+    {% if generated_paper %}
+    <h2>Paper Generated</h2>
+    <table class="today-time-tbl">
+        <thead>
+            <tr>
+                <th>Paper ID</th>
+                <th>Course ID</th>
+                <th>Course Name</th>
+                <th>Total Question</th>
+                <th>Total Marks</th>
+                <th>Remarks</th>
+                <th>Status</th>
+                <th>Created At</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for row in generated_paper %}
+            <tr>
+                <td>{{row.paper_id}}</td>
+                <td>{{row.course_id}}</td>
+                <td>{{row.course_name}}</td>
+                <td>{{row.total_questions}}</td>
+                <td>{{row.total_marks}}</td>
+                <td>{{row.admin_remarks}}</td>
+                <td>{{row.status}}</td>
+                <td>{{row.created_at}}</td>
+                <td>
+                    <a href="#"
+                    class="btn-open" style="background-color: #10367D; color: white; display: block; text-align: center; text-decoration: none; padding: 10px; border-radius: 5px;">
+                    ReGenerate Paper
+                    </a>
+                </td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+    {% endif %}
+    <p>DEBUG: papers={{ generated_paper|length }}, exams={{ exams|length }}</p>
+    {% if generated_paper|length < 2  %}
+    <form id="paperForm" method="post" action="/made_paper/{{course_id}}">
+        <input type="hidden" name="csrf_token" value="{{csrf_token(request)}}">
+        <input type="hidden" name="questions_json" id="questions_json">
+
+        <label>Exam</label>
+        <select name="exam_id" id="exam_id" required>
+            <option value="">--Select exam--</option>
+            {% for e in exams %}
+            <option value="{{ e.exam_id }}">{{ e.exam_category }} - Semester {{ e.exam_semester }} ({{ e.exam_date }})</option>
+            {% endfor %}
+        </select>
+
+        <div class="row">
+            <div>
+                <label>Total Questions</label>
+                <input type="number" id="total_q" min="1" max="20">
+            </div>
+            <div style="flex:0">
+                <button type="button" class="btn" id="btnCreate">Create Questions</button>
+            </div>
+        </div>
+
+        <div id="questions"></div>
+        <h4 id="grandBox" style="display:none">Total Marks: <span id="grand">0</span></h4>
+        <div id="errJs"></div>
+        <button type="submit" class="btn" id="btnSubmit" style="display:none;margin-top:15px">Submit Paper</button>
+    </form>
+
+    <script src="{{ url_for('static',path='js/made_paper.js') }}"></script>
+    <script>initPaperForm();</script>
+    {% endif %}
 </div>
-
-<script src="{{ url_for('static',path='js/made_paper.js') }}"></script>
-<script>initPaperForm();</script>
+</div>
 {% endblock %}

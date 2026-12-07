@@ -566,6 +566,7 @@ def made_paper_page(request:Request,course_id:int,current_user:dict=Depends(get_
     teacher_id=current_user['teacher_id']   
     try:
         course, exams=TeacherService.get_form_data(teacher_id,course_id)
+        generated_paper=TeacherService.get_created_papers(teacher_id,course_id)
         
     except PermissionError:
         raise HTTPException(status_code=403,detail="Course not  assigned")
@@ -574,8 +575,9 @@ def made_paper_page(request:Request,course_id:int,current_user:dict=Depends(get_
 
     return templates.TemplateResponse(request=request,name="made_paper.html",
                                       context={"course_id":course_id,"course_name":course["course_name"],
-                                                "exams":exams,"flash_success":request.session.pop("flash_success",None),
-                                                    "flash_error":request.session.pop("flash_error",None),})
+                                                "exams":exams,"generated_paper":generated_paper,
+                                                "flash_success":request.session.pop("flash_success",None),
+                                                "flash_error":request.session.pop("flash_error",None),})
 
 
 @router.post('/made_paper/{course_id}')
@@ -597,3 +599,21 @@ def made_paper_save(request:Request,course_id: int,current_user:dict=Depends(get
 
     request.session['flash_success']="Paper submit successfully"
     return RedirectResponse(f'/made_paper/{course_id}',status_code=status.HTTP_303_SEE_OTHER)
+
+
+@router.get('/view_papers')
+def view_papers(request:Request,course_id:int=None,current_user:dict=Depends(get_current_teacher)):
+    teacher_id=current_user['teacher_id']
+    try:
+        papers=TeacherService.get_created_papers(teacher_id,course_id)
+    except PermissionError:
+        raise HTTPException(status_code=403,detail="Course not assigned")
+    except Exception:
+        logging.exception("Error during view papers(route)")
+        request.session['flash_error']="Papers are not loading...."
+        return RedirectResponse('/teacher_dashboard',status_code=status.HTTP_303_SEE_OTHER)
+
+    return templates.TemplateResponse(request=request,name="made_paper.html",
+                                      context={"papers":papers,
+                                               "flash_success":request.session.pop("flash_success",None),
+                                                "flash_error":request.session.pop("flash_error",None),})
